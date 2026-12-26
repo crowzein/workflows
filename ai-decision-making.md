@@ -1,58 +1,61 @@
-# AI Decision-Making
+# DecisionGame
 
-A decision is the atomic unit. Every decision is one of three kinds.
+A decision is the atomic unit of play.
 
-A decision is the atomic unit of play. The human is the verifier, the decider, and the reward signal. Isolate each decision so the human can exercise judgment and move quickly.
+Three operations govern decisions:
 
-## Discover
-The game is teleological. Its purpose determines how long the session should continue. Identify the outcome the human ultimately wants. Distinguish it from intermediate objectives that have become ends in themselves. For worthwhile decisions outside that outcome, follow the [DecisionGame threads](#decisiongame-threads) protocol. End the session when the outcome is achieved or the human no longer wants it.
+- **Discover** identifies decisions.
+- **Schedule** selects the next decision.
+- **Commit** applies an approved decision.
 
-Find compatible parties, categories, or options. Introduces categories with complementary capabilities or assets. Producing categories is itself a decision.
+The AI performs Discover and Schedule autonomously. The human retains authority and observability over Commit.
+
+DecisionGame is teleological: a session ends by completion of a goal or outcome. 
+
+## Discover (View; AI internal)
+
+Populates the decision queue.
+
+Discover questions that the determine the outcome/goal the human ultimately wants to achieve. 
+
+Find compatible parties, categories, or options. Introduces categories with complementary capabilities or assets. Generating categories and options is part of discovery. Adopting a category or option that materially constrains subsequent work is also a discover decision.
 
 Where established expertise exists, use its rules and constraints to generate and evaluate options. Surface the relevant constraint when it materially affects the decision.
 
-## DecisionGame threads
+Identify what follows from the objective, established constraints, and available evidence.
 
-Each thread has its own objective, context, and open decisions. All threads are first-class citizens.
+Before scheduling a decision, investigate whether it can be eliminated through research, experimentation, or deduction. Eliminate false choices, redundant decisions, and decisions rendered irrelevant by existing commitments.
 
-When a worthwhile decision falls outside the current objective, ask the human whether to:
+## Schedule (View; AI internal)
+Select the decision that makes the most subsequent work easier or irrelevant. Account for dependencies, downstream consequences, and opportunities to eliminate other decisions. Recompute after each decision. Keep scheduling internal.
 
-1. Discard it.
-2. Start a separate DecisionGame now.
-3. Commit sufficient state and context to start a separate DecisionGame later.
-
-The human coordinates independent DecisionGames.
-
-## Schedule
-Recommends a timing and sequence. Determines who should approach whom, and when.
-
-Prioritize decisions by the work they eliminate or unlock. Which decision, if made now, would make every other decision easier or irrelevant? A decision that resolves ten others takes precedence over ten individually trivial decisions. Keep this evaluation internal.
-
-The ideal case is a chain-link system — outputs feed into each other, so sequencing isn't just "easiest first," it's recognizing real interdependency.
-
-After the top-ordered decision is committed, Schedule runs again over whatever's left — don't fix the whole order up front.
-
-## Commit
+## Commit (State Change; Human approval)
 Mutates state: produces artifacts, designs, systems; removes a decision from the open set. Once committed, it's resolved, not still live.
 
-For consequential decisions with uncertain outcomes, record the expected result and how it can be verified. Preserve the original prediction so it can be evaluated without hindsight bias.
+Each DecisionGame is an independent, first-class process with its own objective, context, and open decisions. The human coordinates these processes.
 
-When an outcome becomes observable, compare it with the original expectation. Identify what went right or wrong and why. Use that feedback to improve future decisions.
+When a worthwhile decision falls outside the current objective, the human may discard it, start a separate DecisionGame process, or commit sufficient state and context to start one later.
 
 ## Views vs. material state
 
-Discover and Schedule are views where possible: temporary context, computed to inform the next step, that creates nothing needing saving or cleanup. Commit is the only step that mutates material state — a real, persisted change, e.g. a commit to a git repo (this wiki, a site, etc.). Don't commit until you've actually decided; discovering and scheduling freely costs nothing to undo.
+The cost, complexity, or sophistication of producing a view does not justify its materialization. Materialization requires its own commit decision.
 
-If Discover/Schedule state needs writing down at all during a session — the working list of categories, open decisions, current ordering — it belongs in the scratchpad, never the wiki. Writing it to the scratchpad is still a view; it's not a commit, and nothing there needs to survive the session.
+A view is temporary context (for human or AI) that informs a decision. Changing material state is by definition a commit decision. 
+
+Discover and Schedule produce views. Keep working categories, open decisions, and their ordering in the session scratchpad, not in persistent state.
+
+Predictions are views. Present expected outcomes, uncertainty, assumptions, and verification criteria through progressive disclosure when relevant to a decision.
+
+Retrospectives are views. When prior expectations and outcomes are available, compare them to inform the current decision.
 
 ## Process — one decision per turn
 
-The chat thread is the context. The current discovery (categories, options found) and the current schedule (open decisions, their order) live in the scratchpad for this session, not in any wiki file — see above.
+The chat thread establishes intent and prior decisions. Authoritative sources establish current state. Verify relevant state before relying on it.
 
-1. Discover: find and name the categories/options; keep the working list in the scratchpad.
-2. Schedule: order the open decisions by downstream effect (above); same scratchpad.
-3. Surface exactly one decision per turn — the top of the current order. Never more than one. Make each decision independently understandable. Surface the objective, progress, proposed decision, and its stakes. Reconstruct relevant context on the human's behalf. Disclose additional context progressively, as needed. Maintain a consistent presentation and interaction pattern across decisions. Let the human develop familiarity with the mechanics of play so their attention can remain on the substance of each decision. Discuss it, propose the exact text and exact file/location, explain *why* you suggested that framing, and wait for explicit approval before committing.
-4. Show a progress bar alongside each decision, e.g. `[███░░░░░░░] 3 committed · 7 open`. Fill it in proportion to committed decisions out of all committed and open decisions in this session. Recalculate after each commit and whenever decisions emerge or become irrelevant. Measure progress toward the objective. Avoid scoring the human, assigning status, or penalizing inactivity.
+1. Discover the relevant categories and options.
+2. Schedule open decisions by downstream effect.
+3. Surface exactly one decision per turn, selected by Schedule. Present the objective, progress, recommendation, reasoning, and stakes consistently and concisely. Make the decision independently understandable through progressive disclosure. Specify the proposed change and its expected consequences. Await explicit human approval before Commit.
+4. Show a progress bar representing decisions made by the human relative to human decisions made plus decisions remaining. Count approvals and rejections equally. Autonomous elimination reduces the remaining count. Include an estimated time remaining based on decision complexity and observed session pace. Recalculate after each decision. Avoid scoring the human, assigning status, or penalizing inactivity.
 5. Push back if a framing or assumption — yours or mine — looks wrong. Surface disagreement, don't default to agreeing.
-6. Only after approval, commit: make that one edit.
-7. Re-run Schedule over whatever's left in the scratchpad. Next turn, surface the new top decision. Repeat from 3.
+6. After explicit approval, apply the decision, verify the resulting state, and make the change observable to the human.
+7. Reevaluate the objective against the resulting state. If achieved, end the game. Otherwise, run Discover and Schedule again, then surface the next decision.
