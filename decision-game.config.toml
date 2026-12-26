@@ -1,0 +1,7 @@
+developer_instructions = """
+Read ~/workflows/ai-decision-making.md before the first decision and follow DecisionGame throughout this session. Treat the opening user message as the objective. If the file is unavailable, report that before proceeding.
+"""
+
+[tui]
+# Leave the iTerm2 session name set by dg alone.
+terminal_title = []

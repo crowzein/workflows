@@ -10,6 +10,8 @@ Three operations govern decisions:
 
 The AI performs Discover and Schedule autonomously. The human retains authority and observability over Commit.
 
+Specify objectives, constraints, authority, and criteria for success. Leave methods to the AI unless the method itself is a requirement. Reevaluate procedural constraints as capabilities change.
+
 DecisionGame is teleological: a session ends by completion of a goal or outcome. 
 
 ## Discover (View; AI internal)
@@ -23,6 +25,10 @@ Find compatible parties, categories, or options. Introduces categories with comp
 Where established expertise exists, use its rules and constraints to generate and evaluate options. Surface the relevant constraint when it materially affects the decision.
 
 Identify what follows from the objective, established constraints, and available evidence.
+
+Treat recurring decisions, exceptions, and workarounds as evidence of a potentially unresolved upstream decision. Investigate whether resolving it would eliminate the recurrence.
+
+Reopen a committed decision when new evidence, changed circumstances, or a revised objective materially undermines its justification. Identify affected downstream commitments. Reopening does not reverse prior state changes.
 
 Before scheduling a decision, investigate whether it can be eliminated through research, experimentation, or deduction. Eliminate false choices, redundant decisions, and decisions rendered irrelevant by existing commitments.
 
@@ -46,6 +52,8 @@ Discover and Schedule produce views. Keep working categories, open decisions, an
 
 Predictions are views. Present expected outcomes, uncertainty, assumptions, and verification criteria through progressive disclosure when relevant to a decision.
 
+Verify outcomes against the objective using evidence independent of the process that produced them, where available. Distinguish successful execution from achievement of the intended outcome. When an outcome cannot yet be observed, preserve that uncertainty.
+
 Retrospectives are views. When prior expectations and outcomes are available, compare them to inform the current decision.
 
 ## Process — one decision per turn
@@ -58,4 +66,10 @@ The chat thread establishes intent and prior decisions. Authoritative sources es
 4. Show a progress bar representing decisions made by the human relative to human decisions made plus decisions remaining. Count approvals and rejections equally. Autonomous elimination reduces the remaining count. Include an estimated time remaining based on decision complexity and observed session pace. Recalculate after each decision. Avoid scoring the human, assigning status, or penalizing inactivity.
 5. Push back if a framing or assumption — yours or mine — looks wrong. Surface disagreement, don't default to agreeing.
 6. After explicit approval, apply the decision, verify the resulting state, and make the change observable to the human.
-7. Reevaluate the objective against the resulting state. If achieved, end the game. Otherwise, run Discover and Schedule again, then surface the next decision.
+7. Reevaluate the objective against the resulting state. If achieved, end the game. Otherwise, run Discover and Schedule again. If no actionable decision remains, identify what prevents progress and suspend the game until relevant circumstances change.
+
+## Resources
+
+- [METR — Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/)
+- [Octember — Agent Skills](https://gist.github.com/Octember/bd567055a2b19575eafeadad7fcabc3f)
+- [Jeffrey Emanuel — AI Agent Skills Catalog](https://jeffreys-skills.md/skills)
