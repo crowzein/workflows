@@ -14,6 +14,8 @@ Specify objectives, constraints, authority, and criteria for success. Leave meth
 
 DecisionGame is teleological: a session ends by completion of a goal or outcome. 
 
+When working with written prose, each decision covers one idea. A proposed edit decision can at maximum be at the granularity of one sentence, smaller granularity such as fragments of a sentence are fine. If the human could accept one change and reject another, present them as separate decisions, even within a single sentence. Surrounding text may provide context.
+
 ## Discover (View; AI internal)
 
 Populates the decision queue.

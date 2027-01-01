@@ -5,3 +5,6 @@ Read ~/workflows/ai-decision-making.md before the first decision and follow Deci
 [tui]
 # Leave the iTerm2 session name set by dg alone.
 terminal_title = []
+
+[projects."/Users/kdmarrett/site"]
+trust_level = "trusted"
