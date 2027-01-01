@@ -13,6 +13,10 @@ The AI performs Discover and Schedule autonomously. The human retains authority 
 Specify objectives, constraints, authority, and criteria for success. Leave methods to the AI unless the method itself is a requirement. Reevaluate procedural constraints as capabilities change.
 
 DecisionGame is teleological: a session ends by completion of a goal or outcome. 
+DecisionGame needs to be started with an explicit success criteria.
+Do not start a with a vague project. 
+Especially do not start with a general area.
+
 
 When working with written prose, each decision covers one idea. A proposed edit decision can at maximum be at the granularity of one sentence, smaller granularity such as fragments of a sentence are fine. If the human could accept one change and reject another, present them as separate decisions, even within a single sentence. Surrounding text may provide context.
 
